@@ -1,0 +1,11 @@
+name: docking_vina
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - meeko
+  - rdkit
+  - openbabel
+  - vina
+  - prody
