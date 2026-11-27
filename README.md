@@ -1,14 +1,14 @@
 # Docking_vina
 
 Pipeline automatizado de docking molecular (**AutoDock Vina**, **Meeko**, **OpenBabel**, **RDKit** e **R**).  
-Detalhes científicos do método: [docs/EXPLICACAO_METODO.md](docs/EXPLICACAO_METODO.md)
+Visão geral do método: [docs/EXPLICACAO_METODO.md](docs/EXPLICACAO_METODO.md)
 
 ---
 
-## ⚡ Setup Rápido (1x só)
+## Setup Rápido (1x só)
 
 No Windows, instale o Ubuntu via PowerShell (Administrador): `wsl --install`  
-Guia completo para iniciantes: [docs/GUIA_INSTALACAO_WSL_CONDA.md](docs/GUIA_INSTALACAO_WSL_CONDA.md)
+Guia passo a passo: [docs/GUIA_INSTALACAO_WSL_CONDA.md](docs/GUIA_INSTALACAO_WSL_CONDA.md)
 
 ```bash
 git clone https://github.com/guilherme-silva-accioli/Docking_vina.git
@@ -21,7 +21,7 @@ chmod +x scripts/*.sh scripts/*.py
 
 ---
 
-## 🚀 Como Rodar (3 Passos)
+## Como Rodar (3 Passos)
 
 ### 1. Copie o template
 ```bash
@@ -37,7 +37,7 @@ cp configs/template.env configs/MEU_ALVO.env
 | `NATIVE_LIG` | Ligante nativo (3 letras) ou `""` para **Blind Docking** | `"AQ4"` ou `""` |
 | `HUB_INCHIKEYS_DIR` | Pasta com os arquivos `.txt` de ligantes | `"./inputs/inchikeys"` |
 
-Adicione seus **InChIKeys** (1 por linha) em `inputs/inchikeys/MEU_ALVO.txt` *(ou teste direto com [inputs/inchikeys/EXEMPLO.txt](inputs/inchikeys/EXEMPLO.txt))*.
+Adicione seus **InChIKeys** (1 por linha) em `inputs/inchikeys/MEU_ALVO.txt` *(ou teste com [inputs/inchikeys/EXEMPLO.txt](inputs/inchikeys/EXEMPLO.txt))*.
 
 ### 3. Execute
 ```bash
@@ -47,7 +47,7 @@ conda activate docking_vina
 
 ---
 
-## 🔄 Fluxo
+## Fluxo
 
 ```mermaid
 flowchart LR
@@ -63,20 +63,20 @@ flowchart LR
 
 ---
 
-## 📂 Resultados
+## Resultados
 
 | Saída | Caminho |
 | :--- | :--- |
-| Ranking de afinidade ($\text{kcal/mol}$) | `targets/<ALVO>/results/summary/docking_affinities.csv` |
+| Ranking de afinidade (`kcal/mol`) | `targets/<ALVO>/results/summary/docking_affinities.csv` |
 | Poses 3D (PyMOL / ChimeraX) | `targets/<ALVO>/results/poses/*_out.pdbqt` |
 | Validação Redocking (RMSD) | `targets/<ALVO>/redocking/results/` |
-| Heatmap multi-alvo (R) | `./scripts/08_plot_heatmap.sh` $\rightarrow$ `analysis/heatmap/heatmap_docking.png` |
+| Heatmap multi-alvo (R) | `./scripts/08_plot_heatmap.sh` -> `analysis/heatmap/heatmap_docking.png` |
 
-> Quanto **mais negativo** o valor em $\text{kcal/mol}$, maior a afinidade prevista.
+> Quanto mais negativo o valor em `kcal/mol`, maior a afinidade prevista.
 
 ---
 
-## 🛠️ Erros Comuns
+## Erros Comuns
 
 | Erro | Solução |
 | :--- | :--- |

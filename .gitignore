@@ -15,3 +15,8 @@ __pycache__/
 
 # Artigos e arquivos da pasta papers/
 papers/
+
+# Materiais locais de apresentação/vídeo (não versionados no GitHub)
+docs/slides/
+docs/ROTEIRO_VIDEO.md
+~$*
