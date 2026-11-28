@@ -133,16 +133,7 @@ PYEOF
     echo "    [✓] Proteína + cofator salvos em: ${RECEPTOR_COF_STRUCT}"
 fi
 
-# Passo 2: Construir template JSON para cofatores orgânicos (Meeko v0.6+)
-echo "[+] Verificando/construindo templates químicos para os cofatores (${COFACTOR_RES})..."
-python3 "${SCRIPT_DIR}/build_cofactor_templates.py" "$COFACTOR_RES" "$COFACTOR_PDB" "$TEMPLATE_JSON"
-
-ADD_TEMPLATES_ARGS=()
-if [ -f "$TEMPLATE_JSON" ] && [ -s "$TEMPLATE_JSON" ]; then
-    ADD_TEMPLATES_ARGS=(--add_templates "$TEMPLATE_JSON")
-fi
-
-# Passo 3: Converter receptor + cofator para PDBQT com Meeko
+# Passo 2: Converter receptor + cofator para PDBQT com Meeko (templates oficiais via CCD/cache)
 if ! command -v mk_prepare_receptor.py &> /dev/null; then
     echo "[-] Erro: 'mk_prepare_receptor.py' (Meeko) não encontrado no PATH!"
     echo "    Ative o ambiente conda: conda activate docking_vina"
@@ -152,7 +143,8 @@ fi
 echo "[+] Convertendo receptor com cofator (${RECEPTOR_COF_STRUCT}) para PDBQT via Meeko..."
 mk_prepare_receptor.py \
   -i "$RECEPTOR_COF_STRUCT" \
-  "${ADD_TEMPLATES_ARGS[@]}" \
+  --cache_templates "$TEMPLATE_JSON" \
+  --ignore_https_cert \
   -p "$OUT_PDBQT" \
   --default_altloc A \
   --delete_bad_res \
