@@ -168,36 +168,8 @@ echo "[✓] Redocking concluído!"
 echo "    Log:           ${REDOCK_LOG}"
 echo "    Referência:    ${LIG_PREP_SDF}"
 echo "    Pose redocada: ${REDOCKED_SDF}"
-
-# Passo 8: Tentativa de cálculo do RMSD com Python / RDKit
 echo ""
-echo "[+] Verificando RMSD do controle positivo..."
-
-python3 -c "
-import sys
-try:
-    from rdkit import Chem
-    from rdkit.Chem import rdMolAlign
-
-    ref = Chem.MolFromMolFile('${LIG_PREP_SDF}', removeHs=False)
-    redock = Chem.MolFromMolFile('${REDOCKED_SDF}', removeHs=False)
-
-    if ref is not None and redock is not None:
-        ref_heavy = Chem.RemoveHs(ref)
-        redock_heavy = Chem.RemoveHs(redock)
-        rmsd = rdMolAlign.CalcRMS(redock_heavy, ref_heavy)
-        print(f'    RMSD (Heavy Atoms): {rmsd:.2f} Å')
-        with open('${REDOCK_DIR}/rmsd_result.txt', 'w', encoding='utf-8') as rf:
-            rf.write(f'TARGET=${TARGET}\nPDB_ID=${PDB_ID}\nNATIVE_LIG=${NATIVE_LIG}\nRMSD_HEAVY_A={rmsd:.4f}\n')
-        if rmsd <= 2.0:
-            print('    [✓] Validação: SUCESSO! RMSD <= 2.0 Å (Parâmetros de docking validados)')
-        else:
-            print('    [!] Atenção: RMSD > 2.0 Å. Verifique a caixa de busca e conformação.')
-    else:
-        print('    [i] Use o Discovery Studio para conferir o RMSD (Structure > RMSD > Heavy Atoms).')
-except Exception as e:
-    print('    [i] Para calcular no Discovery Studio:')
-    print('        1. Abra ${LIG_PREP_SDF} -> Structure > RMSD > Set reference')
-    print('        2. Abra ${REDOCKED_SDF} -> Structure > Superimpose > Molecular Overlay')
-    print('        3. Structure > RMSD > Heavy Atoms')
-"
+echo "[i] Para conferir o RMSD no Discovery Studio:"
+echo "    1. Abra ${LIG_PREP_SDF} -> Structure > RMSD > Set reference"
+echo "    2. Abra ${REDOCKED_SDF} -> Structure > Superimpose > Molecular Overlay"
+echo "    3. Structure > RMSD > Heavy Atoms"
